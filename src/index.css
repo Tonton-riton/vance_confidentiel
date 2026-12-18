@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian-950: #08090c;
+  --color-obsidian-900: #0d0f14;
+  --color-obsidian-850: #11141b;
+  --color-obsidian-800: #161a23;
+  --color-obsidian-700: #222836;
+
+  --color-amber-tactical: #e5a93c;
+  --color-amber-bright: #f5c056;
+  --color-crimson-rec: #ef4444;
+}
+
+@layer base {
+  html {
+    background-color: #08090c;
+    color: #e6e9ef;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #08090c;
+    background-image:
+      radial-gradient(circle at 50% -10%, rgba(229, 169, 60, 0.08), transparent 48%),
+      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+    background-position: top center, 0 0, 0 0;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(229, 169, 60, 0.35) #0d0f14;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Subtle CRT / Bodycam scanline overlay */
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+}
+
+/* Tactical corner bracket frame */
+.tactical-corners {
+  position: relative;
+}
+
+.tactical-corners::before,
+.tactical-corners::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 10;
+  transition: border-color 200ms ease;
+}
+
+.tactical-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid rgba(229, 169, 60, 0.55);
+  border-left: 2px solid rgba(229, 169, 60, 0.55);
+}
+
+.tactical-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid rgba(229, 169, 60, 0.55);
+  border-right: 2px solid rgba(229, 169, 60, 0.55);
+}
+
+@keyframes recPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 2px rgba(239, 68, 68, 0.3);
+  }
+}
+
+.animate-rec-pulse {
+  animation: recPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmerScan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+.animate-scan-beam {
+  animation: shimmerScan 6s linear infinite;
+}
+
+/* Custom range slider for video player & frame scrubber */
+input[type="range"].tactical-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].tactical-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+input[type="range"].tactical-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 13px;
+  width: 13px;
+  border-radius: 999px;
+  background: #e5a93c;
+  border: 2px solid #08090c;
+  margin-top: -4.5px;
+  box-shadow: 0 0 10px rgba(229, 169, 60, 0.55);
+}
