@@ -84,8 +84,14 @@ create trigger trg_profile_updated_at
   for each row execute function public.set_updated_at();
 
 -- ----------------------------------------------------------------------------
--- 3. SÉCURITÉ ROW LEVEL SECURITY (RLS)
+-- 3. DROITS POSTGRESQL & SÉCURITÉ ROW LEVEL SECURITY (RLS)
 -- ----------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select on table public.site_profile to anon, authenticated;
+grant insert, update, delete on table public.site_profile to authenticated;
+grant select on table public.videos to anon, authenticated;
+grant insert, update, delete on table public.videos to authenticated;
+
 alter table public.site_profile enable row level security;
 alter table public.videos enable row level security;
 
