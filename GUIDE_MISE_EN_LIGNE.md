@@ -60,6 +60,21 @@ Dans Supabase, allez dans **Project Settings → API** (ou **Data API / API Keys
 2. Importez le dépôt GitHub (Build command : `npm run build`, Publish directory : `dist`).
 3. Dans **Site configuration → Environment variables**, ajoutez `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`, puis redéployez.
 
+#### Option 3 : Render (Static Site — gratuit, sans mise en veille)
+1. Sur **https://dashboard.render.com**, cliquez sur **New + → Static Site** (important : choisissez bien *Static Site* et non *Web Service*).
+2. Sélectionnez votre dépôt GitHub `vance_confidentiel`.
+3. Renseignez :
+   - **Build Command** : `npm install && npm run build`
+   - **Publish Directory** : `dist`
+4. Dans **Environment Variables**, ajoutez :
+   - `VITE_SUPABASE_URL` = votre Project URL Supabase
+   - `VITE_SUPABASE_ANON_KEY` = votre clé `anon` publique Supabase
+5. Une fois créé, ouvrez l'onglet **Redirects/Rewrites** → **Add Rule** :
+   - **Source** : `/*`
+   - **Destination** : `/index.html`
+   - **Action** : `Rewrite`
+   *(Si vous déployez via **New + → Blueprint**, le fichier `render.yaml` configure déjà tout automatiquement !)*
+
 ---
 
 ## 3. Gérer les vidéos volumineuses (> 50 Mo)
